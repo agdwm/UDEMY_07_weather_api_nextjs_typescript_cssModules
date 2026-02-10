@@ -1,0 +1,63 @@
+// ==========================================
+// BREAKPOINTS
+// Mobile First Approach
+// ==========================================
+
+// Breakpoint map
+$breakpoints: (
+  xs: 0,
+  // Extra small devices
+  sm: 36rem,
+  // 576px
+  md: 48rem,
+  // 768px
+  lg: 64rem,
+  // 1024px
+  xl: 80rem,
+  // 1280px
+  xxl: 96rem, // 1536px
+);
+
+// ==========================================
+// MEDIA QUERY MIXINS
+// ==========================================
+
+// Min-width (mobile first)
+@mixin respond-up($size) {
+  $breakpoint: map-get($breakpoints, $size);
+
+  @if $breakpoint != null {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$size}` not found.";
+  }
+}
+
+// Max-width
+@mixin respond-down($size) {
+  $breakpoint: map-get($breakpoints, $size);
+
+  @if $breakpoint != null {
+    @media (max-width: ($breakpoint - 0.02rem)) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$size}` not found.";
+  }
+}
+
+// Between two breakpoints
+@mixin respond-between($min, $max) {
+  $min-breakpoint: map-get($breakpoints, $min);
+  $max-breakpoint: map-get($breakpoints, $max);
+
+  @if $min-breakpoint != null and $max-breakpoint != null {
+    @media (min-width: $min-breakpoint) and (max-width: ($max-breakpoint - 0.02rem)) {
+      @content;
+    }
+  } @else {
+    @warn "One or both breakpoints not found.";
+  }
+}

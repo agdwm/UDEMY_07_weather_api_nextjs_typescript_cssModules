@@ -1,0 +1,81 @@
+// ==========================================
+// TOKENS
+// ==========================================
+@use "@/styles/functions" as *;
+
+// BASE COLORS (primitivos)
+$blue-500: #2a70f2;
+$red-500: #ef4444;
+$green-500: #22c55e;
+$gray-900: #111827;
+$gray-500: #6b7280;
+$gray-200: #e5e7eb;
+$white: #ffffff;
+
+// SEMANTIC COLORS  (derivados de los anteriores, para usar en componentes)
+$color-text: $gray-900;
+$color-muted: $gray-500;
+$color-bg: $white;
+$color-primary: $blue-500;
+$color-danger: $red-500;
+$color-success: $green-500;
+$color-border: $gray-200;
+
+// Typography
+$font-sans:
+  system-ui,
+  -apple-system,
+  Segoe UI,
+  Roboto,
+  Arial,
+  sans-serif;
+$font-mono:
+  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+  "Courier New", monospace;
+
+// Typography scale
+$font-size-sm: rem(14);
+$font-size-base: rem(16);
+$font-size-lg: rem(18);
+$font-size-xl: rem(20);
+$font-size-2xl: rem(24);
+
+// Spacing scale
+$space-base: 4; // unidad base
+
+$space-1: rem($space-base);
+$space-2: rem($space-base * 2);
+$space-3: rem($space-base * 3);
+$space-4: rem($space-base * 4);
+$space-5: rem($space-base * 6);
+$space-6: rem($space-base * 8);
+
+// Radius
+$radius-sm: rem(6);
+$radius-md: rem(10);
+$radius-lg: rem(16);
+
+// Shadows
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+// TRANSITIONS
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
+
+// Z-INDEX SCALE
+$z-dropdown: 1000;
+$z-modal: 1100;
+$z-toast: 1200;
+
+// THEME VARIABLES (para modo oscuro)
+:root {
+  --color-text: #111827;
+  --color-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --color-text: #f3f4f6;
+  --color-bg: #111827;
+}

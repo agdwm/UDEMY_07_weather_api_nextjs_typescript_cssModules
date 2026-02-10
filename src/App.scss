@@ -1,13 +1,13 @@
 /* Clases específicas del componente App (containers, layouts, componentes UI) */
 .container {
-  margin: 50px auto 20px auto;
-  padding: 20px;
+  margin: 0 auto;
   text-align: center;
   font-family: Arial, sans-serif;
-  border: 1px solid red;
 }
 
 .form {
+  margin-top: 20px;
+  padding: 20px;
   display: flex;
   flex-direction: row;
   gap: 10px;
@@ -16,7 +16,7 @@
 
 input {
   width: 100%;
-  padding: 20px;
+  padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
   flex: 1;
@@ -36,7 +36,7 @@ button:hover {
 }
 
 .main {
-  margin-top: 60px;
+  margin-top: 40px;
   padding: 20px;
   background-color: #efefef;
 
@@ -53,13 +53,8 @@ button:hover {
   }
 }
 
-.weather-container {
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
+.weather-result {
+  margin-top: 40px;
 }
 
 .card {

@@ -1,7 +1,7 @@
 import { useState, useTransition } from "react";
-import "./App.css";
+import "./App.scss";
 import type { Weather } from "./type/weather-interface";
-import WeatherComponent from "./components/WeatherComponent";
+import WeatherComponent from "./components/Weather/WeatherComponent";
 // import Card from "./components/Card";
 
 const HomePage = () => {

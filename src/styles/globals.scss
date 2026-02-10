@@ -1,4 +1,18 @@
 /* Resets, variables globales, tipografías base, colores del tema */
+@use "./tokens" as *;
+
+:root {
+  color: $color-text;
+  background: $color-bg;
+  font-family: $font-sans;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ==========================================
+// GLOBAL STYLES
+// ==========================================
 /* Josh Comeau reset. https://www.joshwcomeau.com/css/custom-css-reset/  */
 
 /* 1. Use a more-intuitive box-sizing model */
