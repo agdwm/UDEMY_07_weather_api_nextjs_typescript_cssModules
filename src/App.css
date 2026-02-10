@@ -1,9 +1,10 @@
+/* Clases específicas del componente App (containers, layouts, componentes UI) */
 .container {
-  max-width: 37.5rem;
   margin: 50px auto 20px auto;
   padding: 20px;
   text-align: center;
   font-family: Arial, sans-serif;
+  border: 1px solid red;
 }
 
 .form {
@@ -34,12 +35,10 @@ button:hover {
   background-color: #0056b3;
 }
 
-.result {
+.main {
   margin-top: 60px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
   padding: 20px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: #efefef;
 
   h2 {
     margin-bottom: 10px;
@@ -52,4 +51,21 @@ button:hover {
   img {
     margin-top: 10px;
   }
+}
+
+.weather-container {
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }

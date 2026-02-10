@@ -1,6 +1,8 @@
 import { useState, useTransition } from "react";
 import "./App.css";
 import type { Weather } from "./type/weather-interface";
+import WeatherComponent from "./components/WeatherComponent";
+// import Card from "./components/Card";
 
 const HomePage = () => {
   const [city, setCity] = useState("");
@@ -21,12 +23,10 @@ const HomePage = () => {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Error desconocido";
       setError(message);
-      console.error("Error fetching weather data:", err);
     }
   };
 
   const handleSearch = () => {
-    console.log(city);
     startTransition(() => {
       fetchAPI();
     });
@@ -51,18 +51,8 @@ const HomePage = () => {
 
       {isPending && <p>Cargando...</p>}
       {weather && (
-        <main className="result">
-          <div>
-            <h2>
-              {weather.location.name}, {weather.location.region}
-            </h2>
-            <p>Temperatura: {weather.current.temp_c}°C</p>
-            <p>Tiempo: {weather.current.condition.text}</p>
-            <img src={weather.current.condition.icon} alt="Weather Icon" />
-            <p>Humedad: {weather.current.humidity}%</p>
-            <p>Viento: {weather.current.wind_kph} km/h</p>
-            <p>Sensación térmica: {weather.current.feelslike_c}°C</p>
-          </div>
+        <main className="main">
+          <WeatherComponent {...weather} />
         </main>
       )}
     </div>
