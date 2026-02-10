@@ -1,9 +1,20 @@
-// ==========================================
-// TOKENS
-// ==========================================
+/**
+ * ============================================================
+ * DESIGN TOKENS
+ * ============================================================
+ * Sistema centralizado de variables de diseño (colores, tipografía,
+ * espaciado, etc). Estos tokens garantizan coherencia visual y
+ * facilitan el mantenimiento del sistema de diseño.
+ * 
+ * Estructura: PRIMITIVOS → SEMÁNTICOS → USO EN COMPONENTES
+ */
+
 @use "@/styles/functions" as *;
 
-// BASE COLORS (primitivos)
+/**
+ * COLORES PRIMITIVOS
+ * Colores base de la paleta. No se usan directamente en componentes.
+ */
 $blue-500: #2a70f2;
 $red-500: #ef4444;
 $green-500: #22c55e;
@@ -12,7 +23,11 @@ $gray-500: #6b7280;
 $gray-200: #e5e7eb;
 $white: #ffffff;
 
-// SEMANTIC COLORS  (derivados de los anteriores, para usar en componentes)
+/**
+ * COLORES SEMÁNTICOS
+ * Nombres significativos para el contexto del componente.
+ * Estos SÍ se usan en los estilos de componentes.
+ */
 $color-text: $gray-900;
 $color-muted: $gray-500;
 $color-bg: $white;
@@ -21,7 +36,10 @@ $color-danger: $red-500;
 $color-success: $green-500;
 $color-border: $gray-200;
 
-// Typography
+/**
+ * TIPOGRAFÍA
+ * Stack de fuentes ordenadas por preferencia (fallback)
+ */
 $font-sans:
   system-ui,
   -apple-system,
@@ -33,43 +51,67 @@ $font-mono:
   ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
   "Courier New", monospace;
 
-// Typography scale
-$font-size-sm: rem(14);
-$font-size-base: rem(16);
-$font-size-lg: rem(18);
-$font-size-xl: rem(20);
-$font-size-2xl: rem(24);
+/**
+ * ESCALA TIPOGRÁFICA
+ * Tamaños de fuente predefinidos, en rem (escalable)
+ */
+$font-size-sm: rem(14); // Etiquetas, ayuda
+$font-size-base: rem(16); // Texto base por defecto
+$font-size-lg: rem(18); // Subtítulos
+$font-size-xl: rem(20); // Títulos pequeños
+$font-size-2xl: rem(24); // Títulos grandes
+$font-size-3xl: rem(32); // Títulos destacados
 
-// Spacing scale
-$space-base: 4; // unidad base
+/**
+ * ESCALA DE ESPACIADO
+ * Sistema de espaciado 4px base (múltiplos)
+ * Uso: padding, margin, gap
+ */
+$space-base: 4;
 
-$space-1: rem($space-base);
-$space-2: rem($space-base * 2);
-$space-3: rem($space-base * 3);
-$space-4: rem($space-base * 4);
-$space-5: rem($space-base * 6);
-$space-6: rem($space-base * 8);
+$space-1: rem($space-base); // 4px
+$space-2: rem($space-base * 2); // 8px
+$space-3: rem($space-base * 3); // 12px
+$space-4: rem($space-base * 4); // 16px
+$space-5: rem($space-base * 6); // 24px
+$space-6: rem($space-base * 8); // 32px
 
-// Radius
+/**
+ * RADIOS DE BORDE
+ * Valores predefinidos para border-radius
+ */
 $radius-sm: rem(6);
 $radius-md: rem(10);
 $radius-lg: rem(16);
 
-// Shadows
-$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-$shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12);
+/**
+ * SOMBRAS
+ * Profundidad visual mediante sombras
+ */
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06); // Sutil
+$shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12); // Moderada
 
-// TRANSITIONS
-$transition-fast: 150ms ease;
-$transition-base: 250ms ease;
-$transition-slow: 400ms ease;
+/**
+ * TRANSICIONES
+ * Duración estándar de animaciones (velocidad)
+ */
+$transition-fast: 150ms ease; // Interacciones rápidas (hover, click)
+$transition-base: 250ms ease; // Transición estándar
+$transition-slow: 400ms ease; // Animaciones complejas
 
-// Z-INDEX SCALE
-$z-dropdown: 1000;
-$z-modal: 1100;
-$z-toast: 1200;
+/**
+ * ESCALA DE Z-INDEX
+ * Orden de apilamiento (stacking context)
+ * Previene conflictos y mantiene jerarquía clara
+ */
+$z-dropdown: 1000; // Menús desplegables
+$z-modal: 1100; // Modales
+$z-toast: 1200; // Notificaciones
 
-// THEME VARIABLES (para modo oscuro)
+/**
+ * VARIABLES CSS (CSS CUSTOM PROPERTIES)
+ * Valores dinámicos para modo oscuro y temas
+ */
 :root {
   --color-text: #111827;
   --color-bg: #ffffff;

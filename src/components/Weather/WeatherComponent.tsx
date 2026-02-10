@@ -13,7 +13,7 @@ const WeatherComponent = (weather: Weather) => {
       </Subtitle>
       <div className={styles["weather-result"]}>
         {/* ICONO */}
-        <Card className={styles["weather-icon-card"]}>
+        <Card className={styles["weather-card"]}>
           <img
             className={styles["weather-icon"]}
             src={weather.current.condition.icon}
@@ -22,30 +22,30 @@ const WeatherComponent = (weather: Weather) => {
           <h4> {weather.current.condition.text}</h4>
         </Card>
         {/* TEMPERATURA */}
-        <Card>
+        <Card className={styles["weather-card"]}>
           <h3 className={styles["weather-temperature"]}>
             {weather.current.temp_c}°C
           </h3>
           <p>Sensación térmica: {weather.current.feelslike_c}°C</p>
         </Card>
         {/* VIENTO */}
-        <Card>
+        <Card className={styles["weather-card"]}>
           <h4>Viento</h4>
           <p>{weather.current.wind_kph} km/h</p>
           <p>{weather.current.wind_dir}</p>
         </Card>
         {/* HUMEDAD */}
-        <Card>
+        <Card className={styles["weather-card"]}>
           <h4>Humedad</h4>
           <p>{weather.current.humidity}%</p>
         </Card>
         {/* PRESIÓN */}
-        <Card>
+        <Card className={styles["weather-card"]}>
           <h4>Presión</h4>
           <p>{weather.current.pressure_mb} mb</p>
         </Card>
         {/* VISIBILIDAD */}
-        <Card>
+        <Card className={styles["weather-card"]}>
           <h4>Visibilidad</h4>
           <p>{weather.current.vis_km} km</p>
         </Card>
