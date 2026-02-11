@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import styles from "./Card.module.scss";
 
 const Card = ({
   children,
@@ -7,7 +8,9 @@ const Card = ({
   children: ReactNode;
   className?: string;
 }) => {
-  return <div className={`card ${className ?? ""}`}>{children}</div>;
+  return (
+    <div className={`${styles["Card"]} ${className ?? ""}`}>{children}</div>
+  );
 };
 
 export default Card;

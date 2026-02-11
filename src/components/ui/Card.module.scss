@@ -1,0 +1,31 @@
+/**
+ * Card Component Styles (CSS Modules)
+ */
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+@use "@/styles/functions" as *;
+@use "@/styles/breakpoints" as *;
+
+.Card {
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-3;
+  box-shadow: $shadow-sm;
+  transition:
+    box-shadow $transition-base,
+    transform $transition-base;
+
+  @include respond-up(md) {
+    padding: $space-4;
+  }
+
+  @include respond-up(lg) {
+    padding: $space-5;
+  }
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
