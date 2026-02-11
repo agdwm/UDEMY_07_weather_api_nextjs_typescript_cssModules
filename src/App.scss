@@ -1,57 +1,480 @@
-/* Clases específicas del componente App (containers, layouts, componentes UI) */
+/**
+ * App Component Styles
+ * Clases específicas del componente App (containers, layouts, componentes UI)
+ */
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+@use "@/styles/functions" as *;
+@use "@/styles/breakpoints" as *;
+
+/**
+ * SKIP LINK (Accessibility)
+ * Permite a usuarios de teclado saltar al contenido principal
+ */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: $color-primary;
+  color: $color-bg;
+  padding: $space-2 $space-3;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: $radius-sm;
+  font-weight: 600;
+
+  &:focus {
+    top: 0;
+  }
+}
+
 .container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   margin: 0 auto;
-  text-align: center;
-  font-family: Arial, sans-serif;
+  font-family: $font-sans;
 }
 
+/**
+ * HEADER
+ * Heading principal y descripción
+ */
+.app-header {
+  padding: $space-4;
+  background: linear-gradient(
+    135deg,
+    $color-primary,
+    darken($color-primary, 10%)
+  );
+  color: $color-bg;
+  text-align: center;
+
+  @include respond-up(md) {
+    padding: $space-5;
+  }
+
+  @include respond-up(lg) {
+    padding: $space-6;
+  }
+
+  &__title {
+    margin: 0 0 $space-2 0;
+    font-size: rem(24);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    @include respond-up(sm) {
+      font-size: rem(28);
+    }
+
+    @include respond-up(md) {
+      font-size: $font-size-3xl;
+    }
+
+    @include respond-up(lg) {
+      font-size: rem(40);
+    }
+  }
+
+  &__description {
+    margin: 0;
+    font-size: $font-size-sm;
+    opacity: 0.95;
+    line-height: 1.6;
+
+    @include respond-up(md) {
+      font-size: $font-size-base;
+    }
+
+    @include respond-up(lg) {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+}
+
+/**
+ * FORM
+ * Formulario de búsqueda mejorado
+ */
 .form {
-  padding: 20px;
+  padding: $space-4;
   display: flex;
-  flex-direction: row;
-  gap: 10px;
+  flex-direction: column;
+  gap: $space-3;
+  align-items: stretch;
   justify-content: center;
+  background: $color-bg;
+  box-shadow: $shadow-sm;
+
+  @include respond-up(sm) {
+    padding: $space-4;
+    gap: $space-4;
+  }
+
+  @include respond-up(md) {
+    padding: $space-5;
+    flex-direction: row;
+    gap: $space-3;
+    align-items: center;
+  }
+
+  @include respond-up(lg) {
+    padding: $space-6;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    flex: 1;
+    min-width: 200px;
+    text-align: left;
+
+    @include respond-up(md) {
+      min-width: 250px;
+    }
+
+    @include respond-up(lg) {
+      min-width: 350px;
+    }
+  }
+
+  &__label {
+    font-weight: 600;
+    font-size: $font-size-sm;
+    color: $color-text;
+    display: block;
+
+    @include respond-up(md) {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__hint {
+    font-size: rem(12);
+    color: $color-muted;
+    margin-top: -$space-1;
+
+    @include respond-up(md) {
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__button {
+    white-space: nowrap;
+    min-width: 100%;
+
+    @include respond-up(md) {
+      width: auto;
+      min-width: 150px;
+    }
+
+    @include respond-up(lg) {
+      min-width: 180px;
+    }
+  }
 }
 
 input {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: $space-2;
+  border: 2px solid $color-border;
+  border-radius: $radius-sm;
   flex: 1;
+  font-size: $font-size-base;
+  font-family: $font-sans;
+  transition:
+    border-color $transition-base,
+    box-shadow $transition-base,
+    background-color $transition-base;
+  background-color: $color-bg;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow:
+      0 0 0 3px rgba(42, 112, 242, 0.1),
+      0 0 0 2px $color-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  /* Indicador visual para campo inválido */
+  &[aria-invalid="true"] {
+    border-color: $color-danger;
+
+    &:focus {
+      box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.1),
+        0 0 0 2px $color-danger;
+    }
+  }
+
+  &:disabled {
+    background-color: lighten($color-border, 5%);
+    color: $color-muted;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  /* Mejora de placeholder para accesibilidad */
+  &::placeholder {
+    color: lighten($color-muted, 10%);
+    opacity: 1;
+  }
+
+  /* Webkit browsers */
+  &:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px $color-bg inset;
+    -webkit-text-fill-color: $color-text;
+  }
 }
 
 button {
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
+  padding: $space-2 $space-4;
+  background-color: $color-primary;
+  color: $color-bg;
   border: none;
-  border-radius: 4px;
+  border-radius: $radius-sm;
   cursor: pointer;
+  font-size: $font-size-base;
+  font-weight: 600;
+  font-family: $font-sans;
+  transition:
+    background-color $transition-base,
+    opacity $transition-base,
+    box-shadow $transition-base;
+  white-space: nowrap;
 }
 
-button:hover {
-  background-color: #0056b3;
+button:hover:not(:disabled) {
+  background-color: darken($color-primary, 10%);
+  box-shadow: $shadow-md;
+}
+
+button:focus:not(:disabled) {
+  @include focus-ring();
+}
+
+button:disabled {
+  background-color: $color-border;
+  color: $color-muted;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .main {
   flex: 1;
-  margin-top: 20px;
-  padding: 20px;
-  background-color: #efefef;
+  margin-top: $space-4;
+  padding: $space-4;
+  background-color: lighten($color-border, 10%);
+
+  @include respond-up(md) {
+    margin-top: $space-5;
+    padding: $space-5;
+  }
+
+  @include respond-up(lg) {
+    padding: $space-6;
+    max-width: 1200px;
+    margin: $space-5 auto 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  @include respond-up(xl) {
+    max-width: 1400px;
+  }
 
   .subtitle {
-    margin-bottom: 10px;
+    margin-bottom: $space-3;
+
+    @include respond-up(md) {
+      margin-bottom: $space-4;
+    }
+
+    @include respond-up(lg) {
+      margin-bottom: $space-5;
+    }
   }
 }
 
 .card {
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  padding: 20px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-3;
+  box-shadow: $shadow-sm;
+  transition:
+    box-shadow $transition-base,
+    transform $transition-base;
+
+  @include respond-up(md) {
+    padding: $space-4;
+  }
+
+  @include respond-up(lg) {
+    padding: $space-5;
+  }
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+/**
+ * Error Message Component
+ */
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3;
+  margin: $space-3 $space-4;
+  background-color: lighten($color-danger, 45%);
+  border: 1px solid lighten($color-danger, 30%);
+  border-radius: $radius-sm;
+  gap: $space-3;
+  animation: slideDown $transition-base ease-out;
+
+  @include respond-up(md) {
+    padding: $space-4;
+    margin: $space-4 $space-5;
+  }
+
+  @include respond-up(lg) {
+    max-width: 600px;
+    margin: $space-4 auto;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex: 1;
+
+    @include respond-up(md) {
+      gap: $space-3;
+    }
+  }
+
+  &__icon {
+    font-size: $font-size-lg;
+    flex-shrink: 0;
+
+    @include respond-up(md) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__text {
+    color: darken($color-danger, 20%);
+    font-size: rem(13);
+    margin: 0;
+
+    @include respond-up(md) {
+      font-size: $font-size-sm;
+    }
+
+    @include respond-up(lg) {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__close {
+    padding: $space-1 $space-2;
+    background: transparent;
+    border: none;
+    color: darken($color-danger, 20%);
+    cursor: pointer;
+    font-size: $font-size-lg;
+    flex-shrink: 0;
+    border-radius: $radius-sm;
+    transition: background-color $transition-base;
+
+    @include respond-up(md) {
+      font-size: $font-size-xl;
+    }
+
+    &:hover {
+      background-color: lighten($color-danger, 35%);
+    }
+
+    &:focus {
+      @include focus-ring(rgba(239, 68, 68, 0.35));
+    }
+  }
+}
+
+/**
+ * Loading Message
+ */
+.loading-message {
+  padding: $space-3;
+  margin: $space-3 $space-4;
+  background-color: lighten($color-primary, 45%);
+  border: 1px solid lighten($color-primary, 30%);
+  border-radius: $radius-sm;
+  color: darken($color-primary, 20%);
+  font-size: $font-size-sm;
+  text-align: center;
+  animation: slideDown $transition-base ease-out;
+
+  @include respond-up(md) {
+    padding: $space-4;
+    margin: $space-4 $space-5;
+  }
+
+  @include respond-up(lg) {
+    max-width: 600px;
+    margin: $space-4 auto;
+    font-size: $font-size-base;
+  }
+}
+
+/**
+ * Animation for messages
+ */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Messages Container
+ * Contenedor para gestionar live regions
+ */
+.messages {
+  min-height: auto;
+}
+
+/**
+ * Empty State
+ * Mensaje cuando no hay datos
+ */
+.empty-state {
+  padding: $space-5;
+  text-align: center;
+  color: $color-muted;
+
+  p {
+    font-size: $font-size-base;
+    margin: 0;
+  }
 }

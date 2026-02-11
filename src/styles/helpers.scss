@@ -1,4 +1,8 @@
-// Helpers globales (útiles, pocas y claras)
+/**
+ * Helper Classes
+ * Clases reutilizables para casos comunes (utilities)
+ */
+@use "./tokens" as *;
 
 .u-container {
   width: min(1100px, calc(100% - 2rem));
@@ -6,13 +10,13 @@
 }
 
 .u-muted {
-  color: #6b7280;
+  color: $color-muted;
 }
 
 .u-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  padding: 1rem;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  padding: $space-4;
 }
