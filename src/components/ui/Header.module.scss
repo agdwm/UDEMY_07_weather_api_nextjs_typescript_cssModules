@@ -1,0 +1,63 @@
+/**
+ * Header Component Styles (CSS Modules)
+ */
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+@use "@/styles/functions" as *;
+@use "@/styles/breakpoints" as *;
+
+@use "sass:color";
+
+.Header {
+  padding: $space-4;
+  background: linear-gradient(
+    135deg,
+    $color-primary,
+    color.adjust($color-primary, $lightness: -10%)
+  );
+  color: $color-bg;
+  text-align: center;
+
+  @include respond-up(md) {
+    padding: $space-5;
+  }
+
+  @include respond-up(lg) {
+    padding: $space-6;
+  }
+}
+
+.Header-title {
+  margin: 0 0 $space-2 0;
+  font-size: rem(24);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  @include respond-up(sm) {
+    font-size: rem(28);
+  }
+
+  @include respond-up(md) {
+    font-size: $font-size-3xl;
+  }
+
+  @include respond-up(lg) {
+    font-size: rem(40);
+  }
+}
+
+.Header-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  opacity: 0.95;
+  line-height: 1.6;
+
+  @include respond-up(md) {
+    font-size: $font-size-base;
+  }
+
+  @include respond-up(lg) {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,9 @@
+/**
+ * Alert Component Styles (CSS Modules)
+ * Contenedor para gestionar mensajes de feedback (errores, loading)
+ */
+@use "@/styles/tokens" as *;
+
+.Alert {
+  min-height: auto;
+}

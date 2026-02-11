@@ -1,13 +1,13 @@
 import { useRef } from "react";
 import "./App.scss";
 import WeatherComponent from "./components/weather/WeatherComponent";
-import ErrorMessage from "./components/ui/ErrorMessage";
-import LoadingMessage from "./components/ui/LoadingMessage";
+import Alert from "./components/ui/Alert";
+import EmptyState from "./components/ui/EmptyState";
+import Header from "./components/ui/Header";
 import WeatherForm from "./components/weather/WeatherForm";
 import { useWeatherAPI } from "@/hooks/use-weather-api";
 
 const HomePage = () => {
-  const errorRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
   // ✅ Llamar el hook al nivel superior del componente
@@ -26,14 +26,12 @@ const HomePage = () => {
   };
 
   return (
-    <div className="container">
+    <div className="App-container">
       {/* Header con heading principal */}
-      <header className="app-header" role="banner">
-        <h1 className="app-header__title">🌡️ Búsqueda de Clima</h1>
-        <p className="app-header__description">
-          Ingresa una ciudad para obtener información del clima en tiempo real
-        </p>
-      </header>
+      <Header
+        title="🌡️ Búsqueda de Clima"
+        description="Ingresa una ciudad para obtener información del clima en tiempo real"
+      />
 
       {/* Formulario de búsqueda */}
       <WeatherForm
@@ -43,25 +41,17 @@ const HomePage = () => {
       />
 
       {/* Contenedor de mensajes */}
-      <div
-        ref={errorRef}
-        className="messages"
-        role="region"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {error && (
-          <ErrorMessage message={error} onDismiss={handleDismissError} />
-        )}
-
-        {isPending && <LoadingMessage />}
-      </div>
+      <Alert
+        error={error}
+        isPending={isPending}
+        onDismissError={handleDismissError}
+      />
 
       {/* Contenido principal del clima */}
       {weather && (
         <main
           id="main-content"
-          className="main"
+          className="Main"
           ref={mainRef}
           role="main"
           aria-label="Información del clima"
@@ -72,9 +62,7 @@ const HomePage = () => {
 
       {/* Mensaje sin resultados */}
       {!weather && !isPending && (
-        <section className="empty-state" role="status">
-          <p aria-live="polite">Busca una ciudad para ver el clima</p>
-        </section>
+        <EmptyState message="Busca una ciudad para ver el clima" />
       )}
     </div>
   );

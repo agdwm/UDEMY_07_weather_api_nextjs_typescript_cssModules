@@ -1,0 +1,16 @@
+/**
+ * EmptyState Component Styles (CSS Modules)
+ * Mensaje cuando no hay datos para mostrar
+ */
+@use "@/styles/tokens" as *;
+
+.EmptyState {
+  padding: $space-5;
+  text-align: center;
+  color: $color-muted;
+
+  p {
+    font-size: $font-size-base;
+    margin: 0;
+  }
+}
