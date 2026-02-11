@@ -2,6 +2,7 @@
 // BREAKPOINTS
 // Mobile First Approach
 // ==========================================
+@use "sass:map";
 
 // Breakpoint map
 $breakpoints: (
@@ -24,7 +25,7 @@ $breakpoints: (
 
 // Min-width (mobile first)
 @mixin respond-up($size) {
-  $breakpoint: map-get($breakpoints, $size);
+  $breakpoint: map.get($breakpoints, $size);
 
   @if $breakpoint != null {
     @media (min-width: $breakpoint) {
@@ -37,7 +38,7 @@ $breakpoints: (
 
 // Max-width
 @mixin respond-down($size) {
-  $breakpoint: map-get($breakpoints, $size);
+  $breakpoint: map.get($breakpoints, $size);
 
   @if $breakpoint != null {
     @media (max-width: ($breakpoint - 0.02rem)) {
@@ -50,8 +51,8 @@ $breakpoints: (
 
 // Between two breakpoints
 @mixin respond-between($min, $max) {
-  $min-breakpoint: map-get($breakpoints, $min);
-  $max-breakpoint: map-get($breakpoints, $max);
+  $min-breakpoint: map.get($breakpoints, $min);
+  $max-breakpoint: map.get($breakpoints, $max);
 
   @if $min-breakpoint != null and $max-breakpoint != null {
     @media (min-width: $min-breakpoint) and (max-width: ($max-breakpoint - 0.02rem)) {
