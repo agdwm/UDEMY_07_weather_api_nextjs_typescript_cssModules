@@ -1,6 +1,6 @@
 import type { Weather } from "../../type/weather-interface";
 import Card from "../ui/Card";
-import Subtitle from "../Subtitle";
+import Subtitle from "../ui/Subtitle";
 import styles from "./Weather.module.scss";
 
 const WeatherComponent = (weather: Weather) => {
