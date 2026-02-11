@@ -1,0 +1,32 @@
+/**
+ * LoadingMessage Component Styles (CSS Modules)
+ */
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+@use "@/styles/functions" as *;
+@use "@/styles/breakpoints" as *;
+
+@use "sass:color";
+
+.LoadingMessage {
+  padding: $space-3;
+  margin: $space-3 $space-4;
+  background-color: color.adjust($color-primary, $lightness: 45%);
+  border: 1px solid color.adjust($color-primary, $lightness: 30%);
+  border-radius: $radius-sm;
+  color: color.adjust($color-primary, $lightness: -20%);
+  font-size: $font-size-sm;
+  text-align: center;
+  animation: slideDown $transition-base ease-out;
+
+  @include respond-up(md) {
+    padding: $space-4;
+    margin: $space-4 $space-5;
+  }
+
+  @include respond-up(lg) {
+    max-width: 600px;
+    margin: $space-4 auto;
+    font-size: $font-size-base;
+  }
+}

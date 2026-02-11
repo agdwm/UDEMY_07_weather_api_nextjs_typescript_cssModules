@@ -1,8 +1,9 @@
 import { useRef } from "react";
 import "./App.scss";
-import WeatherComponent from "./components/Weather/WeatherComponent";
+import WeatherComponent from "./components/weather/WeatherComponent";
 import ErrorMessage from "./components/ErrorMessage";
-import WeatherForm from "./components/Weather/WeatherForm";
+import LoadingMessage from "./components/ui/LoadingMessage";
+import WeatherForm from "./components/weather/WeatherForm";
 import { useWeatherAPI } from "@/hooks/use-weather-api";
 
 const HomePage = () => {
@@ -53,11 +54,7 @@ const HomePage = () => {
           <ErrorMessage message={error} onDismiss={handleDismissError} />
         )}
 
-        {isPending && (
-          <div className="loading-message" role="status" aria-live="polite">
-            ⏳ Cargando clima...
-          </div>
-        )}
+        {isPending && <LoadingMessage />}
       </div>
 
       {/* Contenido principal del clima */}
