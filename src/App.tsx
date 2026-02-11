@@ -1,11 +1,11 @@
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import "./App.scss";
 import WeatherComponent from "./components/Weather/WeatherComponent";
 import ErrorMessage from "./components/ErrorMessage";
+import WeatherForm from "./components/Weather/WeatherForm";
 import { useWeatherAPI } from "@/hooks/use-weather-api";
 
 const HomePage = () => {
-  const [city, setCity] = useState("");
   const errorRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -13,26 +13,15 @@ const HomePage = () => {
   const { weather, error, isPending, fetchWeather, clearError } =
     useWeatherAPI();
 
-  const resetCity = () => {
-    setCity("");
-  };
-
-  const handleSearch = () => {
+  const handleSearch = (city: string) => {
     // ✅ Usar la función del hook aquí
     fetchWeather(city);
-    resetCity();
   };
 
   const handleDismissError = () => {
     clearError();
     // Retornar foco al input después de descartar error
     document.getElementById("city-input")?.focus();
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && !isPending) {
-      handleSearch();
-    }
   };
 
   return (
@@ -46,49 +35,11 @@ const HomePage = () => {
       </header>
 
       {/* Formulario de búsqueda */}
-      <form
-        className="form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleSearch();
-        }}
-        aria-label="Formulario de búsqueda de clima"
-      >
-        <div className="form__group">
-          <label htmlFor="city-input" className="form__label">
-            Ciudad:
-          </label>
-          <input
-            id="city-input"
-            type="text"
-            value={city}
-            placeholder="Ej: Madrid, Barcelona, Nueva York..."
-            onChange={(e) => {
-              setCity(e.target.value);
-            }}
-            onKeyDown={handleKeyDown}
-            name="city"
-            disabled={isPending}
-            aria-label="Ingrese el nombre de la ciudad"
-            aria-describedby="city-hint"
-            aria-invalid={error ? "true" : "false"}
-            autoComplete="off"
-            required
-          />
-          <span id="city-hint" className="form__hint">
-            Escriba el nombre de una ciudad válida
-          </span>
-        </div>
-        <button
-          type="submit"
-          disabled={isPending}
-          aria-busy={isPending}
-          aria-label={isPending ? "Buscando clima..." : "Buscar clima"}
-          className="form__button"
-        >
-          {isPending ? "⏳ Buscando..." : "🔍 Buscar"}
-        </button>
-      </form>
+      <WeatherForm
+        onSearch={handleSearch}
+        isPending={isPending}
+        error={error}
+      />
 
       {/* Contenedor de mensajes */}
       <div
