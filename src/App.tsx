@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import "./App.scss";
 import WeatherComponent from "./components/weather/WeatherComponent";
-import ErrorMessage from "./components/ErrorMessage";
+import ErrorMessage from "./components/ui/ErrorMessage";
 import LoadingMessage from "./components/ui/LoadingMessage";
 import WeatherForm from "./components/weather/WeatherForm";
 import { useWeatherAPI } from "@/hooks/use-weather-api";

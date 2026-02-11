@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import styles from "./ErrorMessage.module.scss";
 
 interface ErrorMessageProps {
   message: string;
@@ -18,21 +19,21 @@ const ErrorMessage = ({ message, onDismiss }: ErrorMessageProps) => {
   return (
     <div
       ref={alertRef}
-      className="error-message"
+      className={styles["ErrorMessage"]}
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
       tabIndex={-1}
     >
-      <div className="error-message__content">
-        <span className="error-message__icon" aria-hidden="true">
+      <div className={styles["ErrorMessage-content"]}>
+        <span className={styles["ErrorMessage-icon"]} aria-hidden="true">
           ⚠️
         </span>
-        <p className="error-message__text">{message}</p>
+        <p className={styles["ErrorMessage-text"]}>{message}</p>
       </div>
       {onDismiss && (
         <button
-          className="error-message__close"
+          className={styles["ErrorMessage-close"]}
           onClick={onDismiss}
           aria-label={`Cerrar: ${message}`}
           type="button"

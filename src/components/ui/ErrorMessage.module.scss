@@ -1,0 +1,90 @@
+/**
+ * ErrorMessage Component Styles (CSS Modules)
+ */
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+@use "@/styles/functions" as *;
+@use "@/styles/breakpoints" as *;
+
+@use "sass:color";
+
+.ErrorMessage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3;
+  margin: $space-3 $space-4;
+  background-color: color.adjust($color-danger, $lightness: 45%);
+  border: 1px solid color.adjust($color-danger, $lightness: 30%);
+  border-radius: $radius-sm;
+  gap: $space-3;
+  animation: slideDown $transition-base ease-out;
+
+  @include respond-up(md) {
+    padding: $space-4;
+    margin: $space-4 $space-5;
+  }
+
+  @include respond-up(lg) {
+    max-width: 600px;
+    margin: $space-4 auto;
+  }
+}
+
+.ErrorMessage-content {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex: 1;
+
+  @include respond-up(md) {
+    gap: $space-3;
+  }
+}
+
+.ErrorMessage-icon {
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+
+  @include respond-up(md) {
+    font-size: $font-size-xl;
+  }
+}
+
+.ErrorMessage-text {
+  color: color.adjust($color-danger, $lightness: -20%);
+  font-size: rem(13);
+  margin: 0;
+
+  @include respond-up(md) {
+    font-size: $font-size-sm;
+  }
+
+  @include respond-up(lg) {
+    font-size: $font-size-base;
+  }
+}
+
+.ErrorMessage-close {
+  padding: $space-1 $space-2;
+  background: transparent;
+  border: none;
+  color: color.adjust($color-danger, $lightness: -20%);
+  cursor: pointer;
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  transition: background-color $transition-base;
+
+  @include respond-up(md) {
+    font-size: $font-size-xl;
+  }
+
+  &:hover {
+    background-color: color.adjust($color-danger, $lightness: +35%);
+  }
+
+  &:focus {
+    @include focus-ring(rgba(239, 68, 68, 0.35));
+  }
+}
