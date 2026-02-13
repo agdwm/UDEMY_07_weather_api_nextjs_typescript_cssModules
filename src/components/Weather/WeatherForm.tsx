@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Button from "../ui/Button";
+import Input from "../ui/Input";
 import styles from "./WeatherForm.module.scss";
 
 interface WeatherFormProps {
@@ -34,7 +36,7 @@ const WeatherForm = ({ onSearch, isPending, error }: WeatherFormProps) => {
         <label htmlFor="city-input" className={styles["WeatherForm-label"]}>
           Ciudad:
         </label>
-        <input
+        <Input
           id="city-input"
           type="text"
           value={city}
@@ -47,24 +49,22 @@ const WeatherForm = ({ onSearch, isPending, error }: WeatherFormProps) => {
           disabled={isPending}
           aria-label="Ingrese el nombre de la ciudad"
           aria-describedby="city-hint"
-          aria-invalid={error ? "true" : "false"}
+          error={error ? true : false}
           autoComplete="off"
           required
-          className={styles["WeatherForm-input"]}
         />
         <span id="city-hint" className={styles["WeatherForm-hint"]}>
           Escriba el nombre de una ciudad válida
         </span>
       </div>
-      <button
+      <Button
         type="submit"
         disabled={isPending}
         aria-busy={isPending}
         aria-label={isPending ? "Buscando clima..." : "Buscar clima"}
-        className={styles["WeatherForm-button"]}
       >
         {isPending ? "⏳ Buscando..." : "🔍 Buscar"}
-      </button>
+      </Button>
     </form>
   );
 };

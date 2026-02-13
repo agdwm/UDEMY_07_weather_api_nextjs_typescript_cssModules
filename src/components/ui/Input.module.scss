@@ -1,0 +1,65 @@
+/**
+ * Input Component Styles (CSS Modules)
+ */
+@use "@/styles/tokens" as *;
+@use "@/styles/mixins" as *;
+@use "@/styles/functions" as *;
+
+@use "sass:color";
+
+.Input {
+  width: 100%;
+  padding: $space-2;
+  border: 2px solid $color-border;
+  border-radius: $radius-sm;
+  flex: 1;
+  font-size: $font-size-base;
+  font-family: $font-sans;
+  transition:
+    border-color $transition-base,
+    box-shadow $transition-base,
+    background-color $transition-base;
+  background-color: $color-bg;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow:
+      0 0 0 3px rgba(42, 112, 242, 0.1),
+      0 0 0 2px $color-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+  }
+
+  &:disabled {
+    background-color: color.adjust($color-border, $lightness: 5%);
+    color: $color-muted;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  /* Mejora de placeholder para accesibilidad */
+  &::placeholder {
+    color: color.adjust($color-muted, $lightness: 10%);
+    opacity: 1;
+  }
+
+  /* Webkit browsers */
+  &:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px $color-bg inset;
+    -webkit-text-fill-color: $color-text;
+  }
+}
+
+/* Estado de error */
+.Input--error {
+  border-color: $color-danger;
+
+  &:focus {
+    box-shadow:
+      0 0 0 3px rgba(239, 68, 68, 0.1),
+      0 0 0 2px $color-danger;
+  }
+}
