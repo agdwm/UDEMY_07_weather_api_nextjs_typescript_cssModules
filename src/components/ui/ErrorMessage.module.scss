@@ -40,62 +40,62 @@
     max-width: 600px;
     margin: $space-4 auto;
   }
-}
 
-.ErrorMessage-content {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-  flex: 1;
+  &-content {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex: 1;
 
-  @include respond-up(md) {
-    gap: $space-3;
-  }
-}
-
-.ErrorMessage-icon {
-  font-size: $font-size-lg;
-  flex-shrink: 0;
-
-  @include respond-up(md) {
-    font-size: $font-size-xl;
-  }
-}
-
-.ErrorMessage-text {
-  color: color.adjust($color-danger, $lightness: -20%);
-  font-size: rem(13);
-  margin: 0;
-
-  @include respond-up(md) {
-    font-size: $font-size-sm;
+    @include respond-up(md) {
+      gap: $space-3;
+    }
   }
 
-  @include respond-up(lg) {
-    font-size: $font-size-base;
-  }
-}
+  &-icon {
+    font-size: $font-size-lg;
+    flex-shrink: 0;
 
-.ErrorMessage-close {
-  padding: $space-1 $space-2;
-  background: transparent;
-  border: none;
-  color: color.adjust($color-danger, $lightness: -20%);
-  cursor: pointer;
-  font-size: $font-size-lg;
-  flex-shrink: 0;
-  border-radius: $radius-sm;
-  transition: background-color $transition-base;
-
-  @include respond-up(md) {
-    font-size: $font-size-xl;
+    @include respond-up(md) {
+      font-size: $font-size-xl;
+    }
   }
 
-  &:hover {
-    background-color: color.adjust($color-danger, $lightness: +35%);
+  &-text {
+    color: color.adjust($color-danger, $lightness: -20%);
+    font-size: rem(13);
+    margin: 0;
+
+    @include respond-up(md) {
+      font-size: $font-size-sm;
+    }
+
+    @include respond-up(lg) {
+      font-size: $font-size-base;
+    }
   }
 
-  &:focus {
-    @include focus-ring(rgba(239, 68, 68, 0.35));
+  &-close {
+    padding: $space-1 $space-2;
+    background: transparent;
+    border: none;
+    color: color.adjust($color-danger, $lightness: -20%);
+    cursor: pointer;
+    font-size: $font-size-lg;
+    flex-shrink: 0;
+    border-radius: $radius-sm;
+    transition: background-color $transition-base;
+
+    @include respond-up(md) {
+      font-size: $font-size-xl;
+    }
+
+    &:hover {
+      background-color: color.adjust($color-danger, $lightness: +35%);
+    }
+
+    &:focus {
+      @include focus-ring(rgba(239, 68, 68, 0.35));
+    }
   }
 }

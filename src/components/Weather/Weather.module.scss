@@ -2,38 +2,40 @@
 @use "@/styles/tokens" as *;
 @use "@/styles/functions" as *;
 
-.Weather-container {
-  border-radius: $radius-md;
-  padding: $space-5;
-  height: 100%;
-}
-
-.Weather-result {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-5;
-  padding: $space-5;
-
-  @include respond-up(md) {
-    grid-template-columns: repeat(2, 1fr);
+.Weather {
+  &-container {
+    border-radius: $radius-md;
+    padding: $space-5;
+    height: 100%;
   }
-}
 
-.Weather-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-3;
-}
+  &-result {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-5;
+    padding: $space-5;
 
-.Weather-temperature {
-  font-size: $font-size-3xl;
-  font-weight: bold;
-  color: $color-primary;
-}
+    @include respond-up(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 
-.Weather-icon {
-  width: rem(64);
-  height: rem(64);
-  display: block;
+  &-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-3;
+  }
+
+  &-temperature {
+    font-size: $font-size-3xl;
+    font-weight: bold;
+    color: $color-primary;
+  }
+
+  &-icon {
+    width: rem(64);
+    height: rem(64);
+    display: block;
+  }
 }

@@ -51,15 +51,15 @@
     -webkit-box-shadow: 0 0 0 1000px $color-bg inset;
     -webkit-text-fill-color: $color-text;
   }
-}
 
-/* Estado de error */
-.Input--error {
-  border-color: $color-danger;
+  /* Estado de error */
+  &--error {
+    border-color: $color-danger;
 
-  &:focus {
-    box-shadow:
-      0 0 0 3px rgba(239, 68, 68, 0.1),
-      0 0 0 2px $color-danger;
+    &:focus {
+      box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.1),
+        0 0 0 2px $color-danger;
+    }
   }
 }

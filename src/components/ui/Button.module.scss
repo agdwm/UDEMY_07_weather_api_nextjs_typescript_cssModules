@@ -20,63 +20,63 @@
     opacity $transition-base,
     box-shadow $transition-base;
   white-space: nowrap;
-}
 
-.Button--primary {
-  background-color: $color-primary;
-  color: $color-bg;
+  &--primary {
+    background-color: $color-primary;
+    color: $color-bg;
 
-  &:hover:not(:disabled) {
-    background-color: color.adjust($color-primary, $lightness: -10%);
-    box-shadow: $shadow-md;
+    &:hover:not(:disabled) {
+      background-color: color.adjust($color-primary, $lightness: -10%);
+      box-shadow: $shadow-md;
+    }
+
+    &:focus:not(:disabled) {
+      @include focus-ring();
+    }
+
+    &:disabled {
+      background-color: $color-border;
+      color: $color-muted;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
   }
 
-  &:focus:not(:disabled) {
-    @include focus-ring();
-  }
-
-  &:disabled {
+  &--secondary {
     background-color: $color-border;
-    color: $color-muted;
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-}
+    color: $color-text;
 
-.Button--secondary {
-  background-color: $color-border;
-  color: $color-text;
+    &:hover:not(:disabled) {
+      background-color: color.adjust($color-border, $lightness: -10%);
+      box-shadow: $shadow-sm;
+    }
 
-  &:hover:not(:disabled) {
-    background-color: color.adjust($color-border, $lightness: -10%);
-    box-shadow: $shadow-sm;
-  }
+    &:focus:not(:disabled) {
+      @include focus-ring();
+    }
 
-  &:focus:not(:disabled) {
-    @include focus-ring();
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
   }
 
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
+  &--ghost {
+    background-color: transparent;
+    color: $color-text;
+    border: 1px solid $color-border;
 
-.Button--ghost {
-  background-color: transparent;
-  color: $color-text;
-  border: 1px solid $color-border;
+    &:hover:not(:disabled) {
+      background-color: color.adjust($color-border, $lightness: 10%);
+    }
 
-  &:hover:not(:disabled) {
-    background-color: color.adjust($color-border, $lightness: 10%);
-  }
+    &:focus:not(:disabled) {
+      @include focus-ring();
+    }
 
-  &:focus:not(:disabled) {
-    @include focus-ring();
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
   }
 }
