@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# UDEMY 07 · Weather API · React + TypeScript + CSS Modules
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto personal de práctica del curso de Udemy.
 
-Currently, two official plugins are available:
+La aplicación permite buscar el clima actual por ciudad consumiendo **WeatherAPI** a través de un formulario.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tecnologías
 
-## React Compiler
+- React 19
+- TypeScript
+- Vite
+- Sass + CSS Modules
+- ESLint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Características
 
-## Expanding the ESLint configuration
+- Búsqueda de clima por ciudad
+- Consulta a `current.json` de WeatherAPI
+- Manejo de estado de carga y errores
+- Validación de variables de entorno en tiempo de ejecución
+- Estilos modulares con CSS Modules
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Variables de entorno
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Crea un archivo `.env` en la raíz del proyecto.
+2. Usa `.env.example` como referencia.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Variables disponibles:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `VITE_API_KEY` (requerida): API key de WeatherAPI.
+
+Ejemplo:
+
+```env
+VITE_API_KEY=tu_api_key_real
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Instalación y ejecución
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev
 ```
+
+La app se ejecutará en el host local que indique Vite (normalmente `http://localhost:5173`).
+
+## Scripts
+
+- `pnpm dev` → servidor de desarrollo
+- `pnpm build` → build de producción
+- `pnpm preview` → previsualizar build
+- `pnpm lint` → ejecutar ESLint
+
+## Nota
+
+Este repositorio está orientado a práctica y aprendizaje sobre consumo de APIs con React + TypeScript y organización de estilos con CSS Modules.
